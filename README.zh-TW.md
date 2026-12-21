@@ -1,4 +1,4 @@
-# ghlearning-aspire-mysql-sample
+﻿# ghlearning-aspire-mysql-sample
 
 [![.NET](https://github.com/gordon-hung/ghlearning-aspire-mysql-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-aspire-mysql-sample/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-aspire-mysql-sample) [![codecov](https://codecov.io/gh/gordon-hung/ghlearning-aspire-mysql-sample/graph/badge.svg)](https://codecov.io/gh/gordon-hung/ghlearning-aspire-mysql-sample)
 
@@ -24,7 +24,7 @@
 | `Aspire.MySQLSample.AppHost` | Aspire app host。加入 `mysql` 伺服器與 `mysqldb` 資料庫，並以 `AddDotnetProject` 加入 migration、seeding 與 RESTful 專案。 |
 | `Aspire.MySQLSample.ServiceDefaults` | 共用的 Aspire 預設：OpenTelemetry、健康檢查、服務探索與韌性。 |
 | `Aspire.MySQLSample.MigrationEntry` | `MySqlContext`、`users` 實體設定與 EF Core migration。 |
-| `Aspire.MySQLSample.AppDataMigration` | 啟動時套用 migration。 |
+| `Aspire.MySQLSample.AppDataMigration` | 啟動時套用 migration。App host 會等它的 `/health` 回應後才啟動 seeding，seeding 健康後才啟動 RESTful，確保不會在尚未 migration 的 schema 上執行。 |
 | `Aspire.MySQLSample.AppDataSeeding` | 啟動時建立使用者 `gordon.hung` 與 `andy.lin`。 |
 | `Aspire.MySQLSample.AppRESTful` | Web API。`UsersController` 送出 MediatR 請求。 |
 | `Aspire.MySQLSample.Core` | 應用層：MediatR handler 以及 repository、雜湊、id 產生器抽象。 |

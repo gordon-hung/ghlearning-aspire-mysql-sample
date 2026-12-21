@@ -1,4 +1,4 @@
-# AGENTS.md
+﻿# AGENTS.md
 
 Instructions for AI coding agents (Codex, Claude Code, GitHub Copilot, Cursor and similar tools) working in **ghlearning-aspire-mysql-sample**.
 
@@ -52,6 +52,7 @@ CI runs on GitHub Actions: `.github/workflows/codecov.yml`, `.github/workflows/d
 ## Project notes
 
 - The Aspire app host uses `Microsoft.NET.Sdk` with the `Aspire.Hosting.AppHost` and `Aspire.Hosting.Dotnet` packages (Aspire 17). Add services with `AddDotnetProject("name", "../Project/Project.csproj")`; do not use the obsolete `Aspire.AppHost.Sdk` or `AddProject<Projects.X>()`. No `dotnet workload install aspire` is needed.
+- Keep the startup order in the app host: `WaitFor(mysqldb)` + `WithHttpHealthCheck("/health")` on migration, `WaitFor(migration)` on seeding, `WaitFor(seeding)` on RESTful. Without it seeding races the migration and fails with `Table 'mysqldb.users' doesn't exist`.
 - MediatR stays on 12.5.0, the last Apache-2.0 release. Do not upgrade to 13+ (commercial licence).
 - Unit tests must not need a running database or container; fake client interfaces with NSubstitute.
 - Handlers and repository implementations are `internal`; test projects see them through `InternalsVisibleTo` (plus `DynamicProxyGenAssembly2` for NSubstitute).
