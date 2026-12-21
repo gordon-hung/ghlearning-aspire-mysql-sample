@@ -1,6 +1,22 @@
-@Aspire.MySQLSample.RESTful_HostAddress = http://localhost:5179
+@HostAddress = http://localhost:5179
 
-GET {{Aspire.MySQLSample.RESTful_HostAddress}}/weatherforecast/
+### Add a user
+POST {{HostAddress}}/api/users
+Content-Type: application/json
+
+{
+  "userName": "sample_user",
+  "password": "P@ssw0rd1234"
+}
+
+### Get a user by username (seeded by AppDataSeeding)
+GET {{HostAddress}}/api/users/gordon.hung/username
 Accept: application/json
 
-###
+### Get a user by id
+GET {{HostAddress}}/api/users/{id}
+Accept: application/json
+
+### Host information
+GET {{HostAddress}}/info
+Accept: application/json

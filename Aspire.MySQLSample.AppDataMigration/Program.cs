@@ -35,7 +35,7 @@ builder.Services.AddDbContextFactory<MySqlContext>(options =>
 		serverVersion: new MySqlServerVersion(new Version(9, 0, 0)),
 		mySqlOptionsAction: option => option
 		.MigrationsHistoryTable("__migrations_history")
-		.MigrationsAssembly("Aspire.MassTransitMySQL.Sample.MigrationEntry"))
+		.MigrationsAssembly("Aspire.MySQLSample.MigrationEntry"))
 	.LogTo(Console.WriteLine, LogLevel.Information)
 	.EnableSensitiveDataLogging()
 	.EnableDetailedErrors());

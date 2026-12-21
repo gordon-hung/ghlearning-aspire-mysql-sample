@@ -1,23 +1,14 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net8.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-    <IsAspireHost>true</IsAspireHost>
     <UserSecretsId>a91a9aad-7a78-4ff7-82e0-a6e0b5b2f25e</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Aspire.Hosting.AppHost" Version="8.2.0" />
-    <PackageReference Include="Aspire.Hosting.MySql" Version="8.2.1" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="..\Aspire.MySQLSample.AppDataMigration\Aspire.MySQLSample.AppDataMigration.csproj" />
-    <ProjectReference Include="..\Aspire.MySQLSample.AppDataSeeding\Aspire.MySQLSample.AppDataSeeding.csproj" />
-    <ProjectReference Include="..\Aspire.MySQLSample.AppRESTful\Aspire.MySQLSample.AppRESTful.csproj" />
+    <PackageReference Include="Aspire.Hosting.AppHost" Version="17.0.2" />
+    <PackageReference Include="Aspire.Hosting.Dotnet" Version="17.0.2" />
+    <PackageReference Include="Aspire.Hosting.MySql" Version="17.0.2" />
   </ItemGroup>
 
 </Project>
