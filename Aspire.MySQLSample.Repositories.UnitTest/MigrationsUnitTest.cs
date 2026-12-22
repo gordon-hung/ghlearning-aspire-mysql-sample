@@ -37,4 +37,13 @@ public class MigrationsUnitTest
 		Assert.Contains("ix_users_username", up);
 		Assert.Contains("DROP TABLE `users`", down);
 	}
+
+	[Fact]
+	public void DesignTimeContext_ReadsTheConnectionFromAppSettings()
+	{
+		// Creating the context does not open the connection.
+		using var context = new MigrationsContextFactory().CreateDbContext([]);
+
+		Assert.Contains("Database=sample", context.Database.GetConnectionString(), StringComparison.OrdinalIgnoreCase);
+	}
 }
