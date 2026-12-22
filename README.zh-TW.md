@@ -31,6 +31,7 @@
 | `Aspire.MySQLSample.Repositories` | EF Core `UserRepository`、BCrypt `PasswordHasher` 與 36 進位 `UserIdGenerator`。 |
 | `Aspire.MySQLSample.Core.UnitTest` / `Repositories.UnitTest` | 單元測試；repository 測試使用 EF Core InMemory provider。 |
 | `Aspire.MySQLSample.IntegrationTest` | 以 `WebApplicationFactory` 與模擬的 `IMediator` 進行程序內 API 測試，不需要 MySQL 伺服器。 |
+| `Aspire.MySQLSample.AppData.UnitTest` | 以模擬的 migrator 與 `IUserRepository` 測試 migration 與 seeding 應用程式的啟動流程，不需要 MySQL 伺服器。 |
 
 ## API
 

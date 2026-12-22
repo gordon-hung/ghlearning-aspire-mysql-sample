@@ -31,6 +31,7 @@ A .NET Aspire sample that stores users in **MySQL** through the Aspire Pomelo My
 | `Aspire.MySQLSample.Repositories` | EF Core `UserRepository`, BCrypt `PasswordHasher` and base-36 `UserIdGenerator`. |
 | `Aspire.MySQLSample.Core.UnitTest` / `Repositories.UnitTest` | Unit tests; the repository tests use the EF Core InMemory provider. |
 | `Aspire.MySQLSample.IntegrationTest` | In-process API tests with `WebApplicationFactory` and a substituted `IMediator`. No MySQL server is needed. |
+| `Aspire.MySQLSample.AppData.UnitTest` | Startup tests for the migration and seeding apps with a substituted migrator and `IUserRepository`. No MySQL server is needed. |
 
 ## API
 
